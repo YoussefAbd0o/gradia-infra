@@ -1,12 +1,22 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - auth.yaml
-  - frontend.yaml
-  - hpa.yaml
-  - network-policies.yaml
-  - postgres.yaml
-  - rbac.yaml
-  - redis.yaml
-  - results.yaml
-  - sealed-secret.yaml
+- auth.yaml
+- frontend.yaml
+- hpa.yaml
+- network-policies.yaml
+- postgres.yaml
+- rbac.yaml
+- redis.yaml
+- results.yaml
+- sealed-secret.yaml
+images:
+- name: gradia-auth
+  newName: ghcr.io/youssefabd0o/gradia-auth
+  newTag: bfc47cc6cd533d0ff09774d44d481b46eb1f54fd
+- name: gradia-frontend
+  newName: ghcr.io/youssefabd0o/gradia-frontend
+  newTag: bfc47cc6cd533d0ff09774d44d481b46eb1f54fd
+- name: gradia-results
+  newName: ghcr.io/youssefabd0o/gradia-results
+  newTag: bfc47cc6cd533d0ff09774d44d481b46eb1f54fd
